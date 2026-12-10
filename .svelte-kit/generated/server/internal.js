@@ -26,7 +26,7 @@ export const options = {
 		app: ({ head, body, assets, nonce, env }) => "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + head + "</head><body data-sveltekit-preload-data=\"hover\"><div style=\"display:contents\">" + body + "</div></body></html>\n",
 		error
 	},
-	version_hash: "1bhep82"
+	version_hash: "ri50xd"
 };
 
 export async function get_hooks() {

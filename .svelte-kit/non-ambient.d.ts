@@ -38,6 +38,6 @@ declare module "$app/types" {
 		};
 		Pathname(): "/";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/data/boroughs.json" | "/data/england.json" | "/scenes/11.jpg" | "/scenes/15.jpg" | "/scenes/18.jpg" | "/scenes/26.jpg" | "/scenes/4.jpg" | "/scenes/6.jpg" | string & {};
+		Asset(): "/.DS_Store" | "/data/boroughs.json" | "/data/england.json" | "/scenes/11.jpg" | "/scenes/15.jpg" | "/scenes/18.jpg" | "/scenes/26.jpg" | "/scenes/4.jpg" | "/scenes/6.jpg" | string & {};
 	}
 }
