@@ -7,3 +7,6 @@ Build not tested in this environment (npm dependencies unavailable). The map and
 
 ## Notebook edition
 Uses Rough.js SVG rendering for tile marks, bubble marks, axes and funding lines. Stable seeds prevent random flicker. Original blue storyboard illustrations are retained as pasted-in notebook panels. Paper and handwriting styling use CSS and local system font fallbacks; no remote fonts. Data and seven scenes are unchanged. Map remains schematic. npm build not verified.
+
+## Blue notebook edition
+TitlePage, Clock, StoryScene and three chart components live in src/lib/components. Shared styling is in notebook.css, story copy in scenes.js, and Rough.js drawing action in utils/sketch.js. The page coordinates borough selection. Data and schematic map are unchanged. Run npm install then npm run dev -- --open. Build not verified in this environment.

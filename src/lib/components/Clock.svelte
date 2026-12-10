@@ -1,0 +1,1 @@
+<script>export let time; export let index; export let total;</script><header><span>AFTER 3:15</span><span>{time} · {index+1} / {total}</span></header>

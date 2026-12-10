@@ -1,0 +1,13 @@
+<script>
+import {sketch} from '$lib/utils/sketch.js';
+const ink='#e8f3ff', red='#ffc38e';
+ const seedFor=s=>Array.from(s).reduce((a,c)=>((a*31+c.charCodeAt(0))>>>0),7)%2147483646+1;
+ const share=d=>Math.round(100*d.universal/(d.universal+d.targeted));
+ const fmt=v=>v==null?'Not reported':`£${v.toLocaleString('en-GB')}`; const fy=y=>`${String(y).slice(0,4)}/${String(y).slice(4)}`;
+export let boroughs; export let selected; let layer="universal";
+ const tiles=[['Hillingdon',0,2],['Harrow',1,1],['Barnet',2,0],['Enfield',3,0],['Haringey',3,1],['Waltham Forest',4,1],['Redbridge',5,1],['Havering',6,1],['Brent',2,1],['Ealing',1,2],['Hammersmith and Fulham',2,3],['Kensington and Chelsea',3,3],['Westminster',3,2],['Camden',2,2],['Islington',4,2],['Hackney',5,2],['Newham',6,2],['Barking and Dagenham',7,2],['Hounslow',0,3],['Richmond upon Thames',1,4],['Wandsworth',3,4],['Lambeth',4,4],['Southwark',5,3],['Tower Hamlets',6,3],['Greenwich',7,3],['Bexley',8,3],['Kingston upon Thames',1,5],['Merton',2,5],['Sutton',3,6],['Croydon',4,6],['Lewisham',6,4],['Bromley',7,5]];
+$: latest=boroughs.filter(d=>d.year===202425); $: mapRow=latest.find(d=>d.name===selected);
+</script>
+ <h2>London · 2024/25</h2><div class="controls"><button class:chosen={layer==='universal'} on:click={()=>layer='universal'}>Universal</button><button class:chosen={layer==='targeted'} on:click={()=>layer='targeted'}>Targeted</button></div>
+ <svg viewBox="0 0 600 440" aria-label="Schematic London borough tile map"><defs><pattern id="missing" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6" stroke="#7895ad"/></pattern></defs>{#each tiles as [name,c,r]}{@const d=latest.find(a=>a.name===name)}{@const v=d?.[layer]}<g role="button" tabindex="0" aria-label={name} on:click={()=>selected=name} on:keydown={e=>{if(e.key==='Enter'||e.key===' ')selected=name}}><rect x={15+c*64} y={12+r*60} width="61" height="57" rx="4" fill="transparent" stroke="none"/><g use:sketch={{kind:'rect',args:[15+c*64,12+r*60,61,57],seed:seedFor(name),options:{stroke:selected===name?red:ink,strokeWidth:selected===name?2.8:1,fill:v==null?'#60778b':`hsl(213 45% ${24+Math.min(v,170)/170*43}%)`,fillStyle:v==null?'cross-hatch':'solid'}}}></g><text x={45+c*64} y={43+r*60} text-anchor="middle" font-size="10" fill="#ffffff" style="paint-order:stroke;stroke:#082746;stroke-width:2px">{name.split(' ').map(w=>w[0]).join('')}{name.split(' ').length===1?name.slice(1,5):''}</text><title>{name}: {fmt(v)}</title></g>{/each}</svg>
+ <div class="legend"></div><small>£0 → £170 per capita (colour capped) · hatched = missing · schematic tile geography</small><p>{selected}: <strong>{fmt(mapRow?.[layer])}</strong> per capita</p>
