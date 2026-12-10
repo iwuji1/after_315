@@ -21,13 +21,13 @@ function StoryScene($$renderer, $$props) {
     let index = $$props["index"];
     let names = $$props["names"];
     let selected = $$props["selected"];
-    $$renderer2.push(`<section${attr("data-index", index)}><div class="copy"><small>${escape_html(scene[0])}</small><h1>${escape_html(scene[1])}</h1><p>${escape_html(scene[2])}</p>`);
+    $$renderer2.push(`<section${attr("data-index", index)}><div class="copy"><small>${escape_html(scene[0])}</small><h1>${escape_html(scene[1])}</h1> <p>${escape_html(scene[2])}</p> `);
     if (index === 0) {
       $$renderer2.push(`<!--[0--><small>Cam is a fictional character.</small>`);
     } else {
       $$renderer2.push("<!--[-1-->");
     }
-    $$renderer2.push(`<!--]-->`);
+    $$renderer2.push(`<!--]--> `);
     if (index === 1 || index === 4) {
       $$renderer2.push(`<!--[0--><label>Explore a borough `);
       $$renderer2.select({ value: selected }, ($$renderer3) => {
@@ -45,7 +45,7 @@ function StoryScene($$renderer, $$props) {
     } else {
       $$renderer2.push("<!--[-1-->");
     }
-    $$renderer2.push(`<!--]-->`);
+    $$renderer2.push(`<!--]--> `);
     if (index === 6) {
       $$renderer2.push(`<!--[0--><blockquote>One pathway out of school can lead to many pathways in life.</blockquote>`);
     } else {
@@ -165,7 +165,50 @@ function FundingChart($$renderer, $$props) {
     bind_props($$props, { england });
   });
 }
-const scenes = [["3:15 PM", "Meet Cam.", "Cam is 14. He loves writing, but he does not yet know where that talent might take him.", "4"], ["3:20 PM", "Where you grow up matters.", "Cam lives in London. Public investment in open-access youth services varies across boroughs. Explore the map.", "map"], ["3:30 PM", "Three possible paths.", "Home, time outside with friends, or the youth club — where he can work on his spoken-word verse.", "15"], ["4:00 PM", "It’s closed.", "In Cam’s story, the club is closed today. What happens when opportunities like this are not reliably available?", "18"], ["THE BIGGER PICTURE", "How has funding changed?", "Follow London boroughs through a decade of spending. Above the diagonal, targeted spending exceeds universal spending.", "bubble"], ["ENGLAND", "Open to everyone?", "Universal services have lost a share of reported youth spending. Targeted services matter too; the aim is to protect both.", "line"], ["THE FUTURE", "More pathways, more possibilities.", "Guarantee sustained, ring-fenced funding for accessible after-school enrichment in every relevant English local authority, with additional support according to need.", "26"]];
+const scenes = [
+  [
+    "3:15 PM",
+    "Meet Cam.",
+    "Cam is 14. He loves writing, but he does not yet know where that talent might take him.",
+    "meet-cam.gif"
+  ],
+  [
+    "3:20 PM",
+    "Where you grow up matters.",
+    "Cam lives in London. Public investment in open-access youth services varies across boroughs. Explore the map.",
+    "map"
+  ],
+  [
+    "3:30 PM",
+    "Three possible paths.",
+    "Home, time outside with friends, or the youth club — where he can work on his spoken-word verse.",
+    "three-pathways.gif"
+  ],
+  [
+    "4:00 PM",
+    "It’s closed.",
+    "In Cam’s fictional story, the club is closed today. What happens when opportunities like this are not reliably available?",
+    "club-closed.png"
+  ],
+  [
+    "THE BIGGER PICTURE",
+    "How has funding changed?",
+    "Follow London boroughs through a decade of spending. Above the diagonal, targeted spending exceeds universal spending.",
+    "bubble"
+  ],
+  [
+    "ENGLAND",
+    "Open to everyone?",
+    "Universal services have lost a share of reported youth spending. Targeted services matter too; the aim is to protect both.",
+    "line"
+  ],
+  [
+    "THE FUTURE",
+    "More pathways, more possibilities.",
+    "Guarantee sustained, ring-fenced funding for accessible after-school enrichment in every relevant English local authority, with additional support according to need.",
+    "future-pathways.png"
+  ]
+];
 function _page($$renderer, $$props) {
   $$renderer.component(($$renderer2) => {
     let years, names;
@@ -185,7 +228,7 @@ function _page($$renderer, $$props) {
       TitlePage($$renderer3);
       $$renderer3.push(`<!----> <div id="story">`);
       Clock($$renderer3, { time: scenes[active][0], index: active, total: scenes.length });
-      $$renderer3.push(`<!----><main><div class="visual"><div class="panel">`);
+      $$renderer3.push(`<!----> <main><div class="visual"><div class="panel">`);
       if (scenes[active][3] === "map") {
         $$renderer3.push("<!--[0-->");
         LondonMap($$renderer3, {
@@ -215,7 +258,7 @@ function _page($$renderer, $$props) {
         $$renderer3.push("<!--[2-->");
         FundingChart($$renderer3, { england: data.england });
       } else {
-        $$renderer3.push(`<!--[-1--><img${attr("src", "/scenes/" + scenes[active][3] + ".jpg")}${attr("alt", scenes[active][1])}/>`);
+        $$renderer3.push(`<!--[-1--><img${attr("src", "/scenes/" + scenes[active][3])}${attr("alt", scenes[active][1])}/>`);
       }
       $$renderer3.push(`<!--]--> `);
       if (["map", "bubble", "line"].includes(scenes[active][3])) {
@@ -223,7 +266,7 @@ function _page($$renderer, $$props) {
       } else {
         $$renderer3.push("<!--[-1-->");
       }
-      $$renderer3.push(`<!--]--></div></div><div class="story"><!--[-->`);
+      $$renderer3.push(`<!--]--></div></div> <div class="story"><!--[-->`);
       const each_array = ensure_array_like(scenes);
       for (let index = 0, $$length = each_array.length; index < $$length; index++) {
         let scene = each_array[index];
